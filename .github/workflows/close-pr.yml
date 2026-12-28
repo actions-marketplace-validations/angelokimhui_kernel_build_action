@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: Check out PR code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Fetch base branch
         run: |
           # Fetch the base branch from the upstream repository
@@ -31,7 +31,7 @@ jobs:
           fi
       - name: Close PR if build.yml changed
         if: env.file_changed == 'true'
-        uses: actions/stale@v9
+        uses: actions/stale@v11
         with:
           days-before-pr-stale: 0
           # Number of days before a pull request is closed.
